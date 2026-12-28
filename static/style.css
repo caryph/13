@@ -2,17 +2,19 @@
     --bg: #54142a;
     --text: #e7ded0;
     --muted: #cbc2b4;
-    --url: #faa8ac;
+    --url: #ff94ad;
     --url-hover: #ffd9d6;
 
     --super: #8ddbbd;
     --super-hover: #dcfff2;
+
+    --fg: #641f37;
 }
 
 body {
     background-color: var(--bg);
     color: var(--text);
-    font-family: geist, monospace;
+    font-family: geist-mono, monospace;
     line-height: 1.5;
     font-weight: 450;
     margin: 0;
@@ -55,10 +57,31 @@ hr {
     background: currentColor;
 }
 
+.projects-grid {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+}
+.projects-grid > div {
+    background-color: var(--fg);
+    padding: 9px 9px;
+    border-top: 4px solid var(--col);
+
+    display: flex;
+    flex-direction: column;
+}
+
+.projects-grid h3 { margin: 0 0 0.5em; }
+.desc { font-size: 0.8em; color: var(--muted); }
+.footer { font-size: 0.8em; margin-top: auto; padding-top: 0.4em; }
+.icon { width: 40px; height: 40px; object-fit: cover; vertical-align: middle; margin-right: 1ch; }
+.pixel { font-family: enter-command; font-size: 2.5em; margin: 0px; }
 
 a { color: var(--url); text-decoration: none; }
 a:hover { color: var(--url-hover); text-decoration: underline dashed; }
+
 h3 { margin-bottom: 0.4em; font-weight: 600; }
+h3 > a { color: var(--text); text-decoration: none; }
 img { max-width: 100%; height: auto; border-radius: 0.3em; }
 
 .header { align-items: baseline; display: flex; justify-content: space-between; }
@@ -72,21 +95,39 @@ img { max-width: 100%; height: auto; border-radius: 0.3em; }
 .note-list li { display: flex; gap: 1ch; }
 .note-list time { flex-shrink: 0; }
 
+.tag {
+    font-size: 0.8em;
+    padding: 0.1em 0.2em;
+    white-space: nowrap;
+    color: var(--col);
+    background: var(--col-bg);
+    border-radius: 2px;
+}
+.tag a { color: var(--col); }
+
 .page { max-width: 36rem; margin: 0 auto; padding: 1.5rem 1rem; }
 
 
 @font-face {
-  font-family: geist;
-   src: url("fonts/GeistMono-VariableFont_wght.woff2");
-   font-weight: 100 900;
-   font-style: normal;
-   font-display: swap;
+    font-family: geist-mono;
+    src: url("fonts/geist/GeistMono-VariableFont_wght.woff2") format("woff2");
+    font-weight: 100 900; font-style: normal; font-display: swap;
 }
 
 @font-face {
-    font-family: geist;
-    src: url("fonts/GeistMono-Italic-VariableFont_wght.woff2");
-    font-weight: 100 900;
-    font-style: italic;
-    font-display: swap;
+    font-family: geist-mono;
+    src: url("fonts/geist/GeistMono-Italic-VariableFont_wght.woff2") format("woff2");
+    font-weight: 100 900; font-style: italic; font-display: swap;
+}
+
+@font-face {
+    font-family: geist-sans;
+    src: url("/fonts/geist/Geist-VariableFont_wght.woff2") format("woff2");
+    font-weight: 100 900; font-style: normal; font-display: swap;
+}
+
+@font-face {
+    font-family: enter-command;
+    src: url("/fonts/enter_command/EnterCommand.woff2") format("woff2");
+    font-weight: normal;
 }

@@ -3,6 +3,7 @@ template: post
 title: just start writing
 date: 2026-10-28@20:00
 path: jsw
+tags: musing, silly
 ---
 
 [Simon Willison](https://simonwillison.net) is a prominent tech blogger who puts out multiple posts every day (!!). for over a year now i've been enamored with their work and indie web as a whole

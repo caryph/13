@@ -3,6 +3,7 @@ template: post
 title: infoshapes
 date: 2026-10-29@15:00
 path: is
+tags: musing
 ---
 
 i've had the chance to indulge in video and audio AND also text on the internet this morning. it led me down a curious chain of thought:

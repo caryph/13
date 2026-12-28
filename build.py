@@ -3,9 +3,12 @@ from shutil import rmtree, copytree, copy
 from html import escape
 import yaml
 import markdown
+from collections import defaultdict
 
 from common import BuildError, _DIR_IN, _DIR_OUT, _DIR_STATIC, _DIR_TEMPLATES
 from wall import is_on_wall, preprocess_wall_post, generate_wall, excerpt
+from tags import generate_tags, style_tag
+from projects import generate_projects
 from rss import update_feeds
 
 root = Path(_DIR_IN)
@@ -34,7 +37,10 @@ def apply_embed(html: str, which: str):
 def write_page(path: str, html: str, meta: dict, src: str | None = None):
     html = read_template(meta['template']).replace("%content%", html)
     html = apply_embed(html, "small" if meta.get("template") == "note" else "full")
-    
+
+    tag_html = " ".join(style_tag(t, meta.get('template') == 'note') for t in meta['tags'].split(", ")) if meta.get("tags") else ""
+    html = html.replace("%tags%", tag_html)
+
     for k, v in meta.items():
         html = html.replace(f"%{k}%", str(v))
 
@@ -92,14 +98,28 @@ if output.exists():
 
 copytree(_DIR_STATIC, output, dirs_exist_ok=True)
 
-wall = []
+wall_bucket = []
 for p in root.rglob("*.md"):
     if p.is_symlink() or p.is_dir():
         continue
     meta = process_file(p)
     if is_on_wall(p):
-        wall.append(meta)
+        wall_bucket.append(meta)
 
-wall.sort(key=lambda n: n["date"], reverse=True)
-write_page("w", generate_wall(wall), {"title": "wall", "description": "complete post wall", "template": "base"}, "wall page")
-update_feeds(wall)
+wall_bucket.sort(key=lambda n: n["date"], reverse=True)
+
+tag_buckets = defaultdict(list)
+for meta in wall_bucket:
+    if meta.get('tags'):
+        for t in meta['tags'].split(", "):
+            tag_buckets[t].append(meta)
+
+write_page("w", generate_wall(wall_bucket), {"title": "wall", "description": "complete post wall", "template": "base"}, "wall page")
+update_feeds(wall_bucket)
+
+for sorting in ["", "/born", "/updated", "/status", "/none"]:
+    write_page(f"p{sorting}", generate_projects(sorting=sorting), {"title": "projects", "description": "check out some of my works!", "template": "base-wide"}, f"projects {sorting}")
+
+write_page("t", generate_tags(tag_buckets.keys()), {"title": "tags", "description": "tag list", "template": "base"}, "tag page")
+for t in tag_buckets:
+    write_page(f"t/{t}", generate_wall(tag_buckets[t], header=f'#{t}') + '<br><a href="/w/">[back]</a>', {"title": t, "description": f"all posts tagged {t}", "template": "base"}, f"tag {t}")

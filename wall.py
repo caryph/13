@@ -4,6 +4,7 @@ from html import unescape
 import re
 
 from common import BuildError, _DIR_IN, _DATE_FORMAT
+from tags import style_tag
 
 root = Path(_DIR_IN)
 
@@ -37,10 +38,20 @@ def preprocess_wall_post(p: Path, meta: dict):
     meta['day'] = d.split("@")[0]
 
 
-def generate_wall(log: list):
+def generate_wall(log: list, header: str = None):
     rows = []
     for meta in log:
         date, time = meta["date"].split("@")
+
+        if not meta.get('tags'):
+            tags = ""
+        else:
+            tags = []
+            for t in meta['tags'].split(", "):
+                faded = meta.get('template') == 'note'
+                tags.append(style_tag(t, faded))
+            tags = " ".join(tags)
+            
         if meta.get('title'):
             content = f'<a href="/{meta["path"]}/">{meta["title"]}</a>'
         else:
@@ -48,5 +59,6 @@ def generate_wall(log: list):
             url_symbol = f"+{rest}" if rest > 0 else "↗"
             content = f'@{time} {short} <a href="/{meta["path"]}/">{url_symbol}</a>'
         
-        rows.append(f'<li><time class="muted">{date}</time> <span>{content}</span></li>')
-    return f'<ul class="note-list">{"\n".join(rows)}</ul>'
+        rows.append(f'<li><time class="muted">{date}</time> <span>{content} {tags}</span></li>')
+    header_html = f'<h2 class="pixel">{header}</h2>' if header else ""
+    return f'{header_html}<ul class="note-list">{"\n".join(rows)}</ul>'

@@ -1,0 +1,39 @@
+- title: catbotbench
+  url: https://staring.13000000.xyz
+  icon: /img/projects/catbotbench.png
+  period: 2026-now
+  status: active
+  accent: '#ff7948'
+  desc: comically stupid benchmark to evaluate how well LLMs know cat bot
+
+- title: jalapeno
+  url: https://jalapeno.13000000.xyz
+  icon: /img/projects/jalapeno.png
+  period: 2026
+  status: finished
+  accent: "#6cb40d"
+  desc: free self-made wallpapers i use
+
+- title: kvellc
+  url: https://kvellc.bandcamp.com
+  icon: /img/projects/kvellc.png
+  period: 2022-now
+  status: active
+  accent: "#6e56d9"
+  desc: experimental chiptune
+  
+- title: leafbot
+  url: https://top.gg/bot/1073619066272620666
+  icon: /img/projects/leafbot.png
+  period: 2020-2024
+  status: archived
+  accent: "#6E9E4D"
+  desc: discord bot with a public economy based on merging leaves! (+ some original minigames)
+
+- title: the trash cell
+  icon: /img/projects/thetrashcell.png
+  period: 2021-2024
+  status: napping
+  accent: "#C200E1"
+  url: https://www.youtube.com/watch?v=jVsiIblPGlk&list=PLQRp2oCirrfA&index=1
+  desc: passion-driven youtube channel based off a 2020 game jam game
